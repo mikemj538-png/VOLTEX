@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Product } from "@/types/database";
 import { formatCurrency } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
+import { ArrowUpRight, ShoppingBag } from "lucide-react";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -24,50 +25,34 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="group flex flex-col justify-between border border-zinc-800/90 bg-[#121212] transition hover:border-zinc-600">
-      <div>
-        <Link href={`/product/${product.slug}`} className="block overflow-hidden bg-zinc-950">
-          <img
-            src={product.image_url}
-            alt={product.name}
-            className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105"
-          />
+    <article className="group flex min-w-0 flex-col">
+      <div className="relative overflow-hidden bg-[#151515]">
+        <Link href={`/product/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden" aria-label={`View ${product.name}`}>
+          <img src={product.image_url} alt={product.name} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.045]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
         </Link>
-        <div className="p-4">
-          <div className="flex items-start justify-between gap-2">
-            <Link
-              href={`/product/${product.slug}`}
-              className="text-sm font-semibold uppercase tracking-wide text-white hover:underline"
-            >
-              {product.name}
-            </Link>
-            {product.stock_quantity <= 0 && (
-              <span className="border border-zinc-700 px-1.5 py-0.5 text-[10px] uppercase text-zinc-400">
-                Sold Out
-              </span>
-            )}
-          </div>
-          <div className="mt-2 flex items-center gap-2 text-sm">
-            <span className="font-medium text-zinc-100">{formatCurrency(product.price)}</span>
-            {product.compare_at_price && (
-              <span className="text-xs text-zinc-500 line-through">
-                {formatCurrency(product.compare_at_price)}
-              </span>
-            )}
-          </div>
+        <span className="absolute left-3 top-3 border border-white/20 bg-black/55 px-2.5 py-1.5 text-[8px] font-semibold uppercase tracking-[.18em] text-zinc-200 backdrop-blur-sm">
+          {product.stock_quantity > 0 ? "VOLTEX selection" : "Sold out"}
+        </span>
+        <Link href={`/product/${product.slug}`} className="absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center bg-white text-black opacity-0 transition duration-300 hover:bg-zinc-300 group-hover:translate-y-0 group-hover:opacity-100" aria-label={`View ${product.name}`}>
+          <ArrowUpRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      <div className="flex items-start justify-between gap-3 pt-4">
+        <div className="min-w-0">
+          <Link href={`/product/${product.slug}`} className="block truncate text-xs font-semibold uppercase tracking-[.08em] text-white transition hover:text-zinc-400">{product.name}</Link>
+          <p className="mt-1.5 text-[9px] uppercase tracking-[.16em] text-zinc-600">{product.sizes?.length ? `Sizes ${product.sizes.join(" · ")}` : "VOLTEX edition"}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="text-xs font-semibold text-zinc-100">{formatCurrency(product.price)}</p>
+          {product.compare_at_price && <p className="mt-1 text-[10px] text-zinc-600 line-through">{formatCurrency(product.compare_at_price)}</p>}
         </div>
       </div>
 
-      <div className="px-4 pb-4">
-        <button
-          type="button"
-          disabled={product.stock_quantity <= 0}
-          onClick={handleQuickAdd}
-          className="w-full border border-zinc-700 bg-[#181818] py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-100 transition hover:border-zinc-100 hover:bg-zinc-100 hover:text-[#080808] disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          {product.stock_quantity > 0 ? "Add to Bag" : "Out of Stock"}
-        </button>
-      </div>
+      <button type="button" disabled={product.stock_quantity <= 0} onClick={handleQuickAdd} className="mt-4 flex min-h-10 items-center justify-center gap-2 border border-white/20 text-[9px] font-semibold uppercase tracking-[.18em] text-zinc-200 transition hover:border-white hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-40">
+        <ShoppingBag className="h-3.5 w-3.5" /> {product.stock_quantity > 0 ? "Quick add · default option" : "Unavailable"}
+      </button>
     </article>
   );
 }
