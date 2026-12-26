@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/types/database";
 import { formatCurrency } from "@/lib/utils";
@@ -23,61 +25,66 @@ export default async function ProductDetailPage({
     .single();
 
   if (!data) notFound();
-
   const product = data as Product;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <Link
-        href="/shop"
-        className="text-xs uppercase tracking-[0.2em] text-zinc-400 hover:text-white"
-      >
-        ← Back to Catalog
-      </Link>
+    <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-10">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <Link href="/shop" className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.2em] text-zinc-400 transition hover:text-white">
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to collection
+        </Link>
+        <p className="text-[9px] uppercase tracking-[.22em] text-zinc-600">VOLTEX / Product detail</p>
+      </div>
 
-      <div className="mt-8 grid gap-12 lg:grid-cols-2">
-        <div className="border border-zinc-800 bg-[#121212]">
-          <img
-            src={product.image_url}
-            alt={product.name}
-            className="aspect-[4/5] w-full object-cover"
-          />
-        </div>
-
-        <div className="flex flex-col justify-center space-y-6">
-          <div>
-            <p className="text-xs uppercase tracking-[0.24em] text-zinc-500">
-              {product.categories?.name ?? "VOLTEX Edition"}
-            </p>
-            <h1 className="mt-2 text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
-              {product.name}
-            </h1>
-            <div className="mt-4 flex items-center gap-3">
-              <span className="text-2xl font-semibold text-white">
-                {formatCurrency(product.price)}
-              </span>
-              {product.compare_at_price && (
-                <span className="text-base text-zinc-500 line-through">
-                  {formatCurrency(product.compare_at_price)}
-                </span>
-              )}
+      <div className="grid gap-10 py-8 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 lg:py-12">
+        <div className="grid gap-3 sm:grid-cols-[1fr_100px]">
+          <div className="relative aspect-[4/5] overflow-hidden bg-[#151515]">
+            <Image src={product.image_url} alt={product.name} fill priority unoptimized sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
+          </div>
+          <div className="hidden flex-col gap-3 sm:flex">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#151515]">
+              <Image src={product.image_url} alt={product.name} fill unoptimized sizes="100px" className="object-cover opacity-70" />
+            </div>
+            <div className="flex aspect-[4/5] items-center justify-center border border-white/10 bg-[#101010] p-3 text-center">
+              <span className="text-[9px] font-semibold uppercase leading-5 tracking-[.2em] text-zinc-500">VOLTEX<br/>Edition</span>
             </div>
           </div>
+        </div>
 
-          <p className="text-sm leading-relaxed text-zinc-300">{product.description}</p>
+        <div className="flex flex-col justify-center lg:py-8">
+          <p className="eyebrow">{product.categories?.name ?? "VOLTEX Edition"}</p>
+          <h1 className="mt-4 text-4xl font-black uppercase leading-[.95] tracking-[-.06em] text-white sm:text-5xl">{product.name}</h1>
+          <div className="mt-6 flex flex-wrap items-baseline gap-3 border-b border-white/10 pb-6">
+            <span className="text-2xl font-semibold text-white">{formatCurrency(product.price)}</span>
+            {product.compare_at_price && <span className="text-sm text-zinc-500 line-through">{formatCurrency(product.compare_at_price)}</span>}
+            {product.compare_at_price && <span className="text-[9px] font-bold uppercase tracking-[.16em] text-zinc-300">Special price</span>}
+          </div>
 
-          <div className="border-y border-zinc-800 py-4 text-xs uppercase tracking-wider text-zinc-400">
-            Inventory Status:{" "}
-            <span className="text-zinc-100">
-              {product.stock_quantity > 0
-                ? `${product.stock_quantity} units available`
-                : "Sold Out"}
+          <p className="mt-6 whitespace-pre-line text-sm leading-7 text-zinc-400">{product.description}</p>
+
+          <div className="mt-8 flex items-center justify-between border-y border-white/10 py-4 text-[10px] uppercase tracking-[.16em]">
+            <span className="text-zinc-500">Availability</span>
+            <span className={product.stock_quantity > 0 ? "text-zinc-100" : "text-zinc-500"}>
+              {product.stock_quantity > 0 ? "In stock" : "Sold out"}
             </span>
           </div>
 
-          <AddToCartButton product={product} />
+          <div className="mt-7">
+            <AddToCartButton product={product} />
+          </div>
+
+          <div className="mt-8 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="mt-0.5 h-4 w-4 text-zinc-400" />
+              <div><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-zinc-200">Secure account</p><p className="mt-1 text-xs leading-5 text-zinc-500">Manage your orders from your VOLTEX account.</p></div>
+            </div>
+            <Link href="/account" className="flex items-start gap-3 group">
+              <ArrowUpRight className="mt-0.5 h-4 w-4 text-zinc-400 transition group-hover:text-white" />
+              <div><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-zinc-200">Order tracking</p><p className="mt-1 text-xs leading-5 text-zinc-500">View order status and tracking details.</p></div>
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
