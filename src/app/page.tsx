@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/types/database";
@@ -61,7 +62,9 @@ export default async function HomePage() {
 
         <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-36 sm:px-8 sm:pb-28 lg:px-10">
           <div className="max-w-3xl">
-            <div className="mb-7 flex items-center gap-3">
+            <div className="mb-8 flex items-center gap-4">
+              <Image src="/voltex-logo.webp" alt="VOLTEX emblem" width={92} height={64} priority unoptimized className="h-14 w-20 object-cover" />
+              <span className="h-8 w-px bg-white/20" />
               <span className="h-px w-9 bg-white" />
               <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-zinc-200">
                 Independent clothing label · Est. VOLTEX
