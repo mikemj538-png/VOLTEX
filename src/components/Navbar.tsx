@@ -57,11 +57,8 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <div className="flex items-center gap-12">
-          <Link href="/" onClick={closeMenu} className="group flex items-center gap-2" aria-label="VOLTEX home">
-            <span className="flex h-9 w-9 items-center justify-center border border-white/50 text-lg font-black italic tracking-[-0.12em] text-white transition group-hover:bg-white group-hover:text-black">
-              V
-            </span>
-            <span className="text-lg font-black tracking-[0.28em] text-white">VOLTEX</span>
+          <Link href="/" onClick={closeMenu} className="group text-lg font-black tracking-[0.28em] text-white transition hover:text-zinc-300" aria-label="VOLTEX home">
+            VOLTEX
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex">
