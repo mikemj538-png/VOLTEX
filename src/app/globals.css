@@ -84,3 +84,64 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* VOLTEX editorial storefront */
+:focus-visible {
+  outline: 2px solid #e4e4e7;
+  outline-offset: 3px;
+}
+
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  min-height: 42px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #090909;
+  padding: 10px 12px;
+  color: #f4f4f5;
+  font-size: 12px;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.admin-shell input:focus,
+.admin-shell select:focus,
+.admin-shell textarea:focus {
+  border-color: rgba(255,255,255,.55);
+  outline: none;
+}
+
+.admin-shell button {
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.admin-shell button:active {
+  transform: translateY(1px);
+}
+
+.admin-shell table tbody tr {
+  transition: background 160ms ease;
+}
+
+.admin-shell table tbody tr:hover {
+  background: rgba(255,255,255,.035);
+}
+
+.admin-shell > div:nth-of-type(2) > button {
+  min-height: 40px;
+  letter-spacing: .12em;
+}
+
+@media (max-width: 640px) {
+  .voltex-hero {
+    min-height: 620px;
+  }
+
+  .admin-shell {
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell table {
+    min-width: 620px;
+  }
+}
