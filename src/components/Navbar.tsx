@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ShoppingBag, UserRound, Menu, X, ShieldCheck, Search } from "lucide-react";
@@ -57,8 +58,20 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <div className="flex items-center gap-12">
-          <Link href="/" onClick={closeMenu} className="group text-lg font-black tracking-[0.28em] text-white transition hover:text-zinc-300" aria-label="VOLTEX home">
-            VOLTEX
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="group inline-flex items-center"
+            aria-label="VOLTEX home"
+          >
+            <Image
+              src="/voltex-logo.webp"
+              alt="VOLTEX emblem"
+              width={64}
+              height={52}
+              priority
+              className="h-[52px] w-[64px] object-contain transition-opacity group-hover:opacity-80"
+            />
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex">
