@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-zinc-900 bg-[#080808] text-zinc-400">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
-          <p className="text-lg font-bold tracking-[0.28em] text-white">VOLTEX</p>
+          <Link href="/" aria-label="VOLTEX home" className="inline-flex items-center"><img src="/voltex-logo.webp" alt="VOLTEX emblem" className="h-14 w-20 object-cover" /></Link>
           <p className="mt-3 text-sm leading-relaxed text-zinc-500">
             Architectural streetwear, small-batch outerwear, and bespoke garment commissions crafted for longevity.
           </p>
@@ -17,6 +17,7 @@ export function Footer() {
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link href="/shop" className="hover:text-white">All Products</Link></li>
+            <li><Link href="/lookbook" className="hover:text-white">Lookbook</Link></li>
             <li><Link href="/shop?category=outerwear" className="hover:text-white">Outerwear</Link></li>
             <li><Link href="/shop?category=tops" className="hover:text-white">Tops & Knitwear</Link></li>
             <li><Link href="/shop?category=accessories" className="hover:text-white">Accessories</Link></li>
