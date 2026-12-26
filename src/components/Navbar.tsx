@@ -2,9 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ShoppingBag, User, Menu, X, Shield } from "lucide-react";
+import { ShoppingBag, UserRound, Menu, X, ShieldCheck, Search } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useCart } from "@/context/CartContext";
+
+const links = [
+  { href: "/shop", label: "Shop" },
+  { href: "/shop?category=outerwear", label: "Outerwear" },
+  { href: "/custom-order", label: "Custom atelier" },
+];
 
 export function Navbar() {
   const { itemCount, openCart } = useCart();
@@ -43,67 +49,83 @@ export function Navbar() {
     return () => subscription.unsubscribe();
   }, []);
 
+  function closeMenu() {
+    setMobileOpen(false);
+  }
+
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#080808]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-8">
-          <Link
-            href="/"
-            className="text-xl font-bold tracking-[0.28em] text-white hover:text-zinc-300"
-          >
-            VOLTEX
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+        <div className="flex items-center gap-12">
+          <Link href="/" onClick={closeMenu} className="group flex items-center gap-2" aria-label="VOLTEX home">
+            <span className="flex h-9 w-9 items-center justify-center border border-white/50 text-lg font-black italic tracking-[-0.12em] text-white transition group-hover:bg-white group-hover:text-black">
+              V
+            </span>
+            <span className="text-lg font-black tracking-[0.28em] text-white">VOLTEX</span>
           </Link>
-          <nav className="hidden items-center gap-6 text-xs font-medium uppercase tracking-[0.18em] text-zinc-400 md:flex">
-            <Link href="/shop" className="transition hover:text-white">
-              Catalog
-            </Link>
-            <Link href="/shop?category=outerwear" className="transition hover:text-white">
-              Outerwear
-            </Link>
-            <Link href="/custom-order" className="transition hover:text-white">
-              Custom Atelier
-            </Link>
+
+          <nav className="hidden items-center gap-8 md:flex">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="nav-link text-[9px] font-semibold uppercase tracking-[0.22em] text-zinc-400 transition hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
         </div>
 
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-5">
           {isAdmin && (
             <Link
               href="/admin"
-              className="hidden items-center gap-1.5 border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs uppercase tracking-wider text-zinc-100 transition hover:border-zinc-500 sm:inline-flex"
+              className="hidden items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-zinc-300 transition hover:text-white lg:inline-flex"
             >
-              <Shield className="h-3.5 w-3.5" />
+              <ShieldCheck className="h-3.5 w-3.5" />
               Admin
             </Link>
           )}
 
           <Link
-            href={userEmail ? "/account" : "/auth/login"}
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-zinc-300 transition hover:text-white"
-            aria-label="Account"
+            href="/shop"
+            className="hidden p-2 text-zinc-300 transition hover:text-white sm:inline-flex"
+            aria-label="Search products"
           >
-            <User className="h-4 w-4" />
-            <span className="hidden sm:inline">{userEmail ? "Account" : "Sign In"}</span>
+            <Search className="h-[17px] w-[17px]" />
+          </Link>
+
+          <Link
+            href={userEmail ? "/account" : "/auth/login"}
+            className="inline-flex items-center gap-2 p-2 text-zinc-300 transition hover:text-white"
+            aria-label={userEmail ? "Account" : "Sign in"}
+          >
+            <UserRound className="h-[17px] w-[17px]" />
+            <span className="hidden text-[9px] font-semibold uppercase tracking-[0.18em] sm:inline">
+              {userEmail ? "Account" : "Sign in"}
+            </span>
           </Link>
 
           <button
             type="button"
             onClick={openCart}
-            className="relative inline-flex items-center gap-2 border border-zinc-800 bg-[#121212] px-3 py-1.5 text-xs uppercase tracking-wider text-zinc-100 transition hover:border-zinc-600"
-            aria-label="Open Cart"
+            className="relative inline-flex h-10 items-center gap-2 border border-white/15 px-3 text-[9px] font-semibold uppercase tracking-[0.18em] text-white transition hover:border-white/50 hover:bg-white/5"
+            aria-label={`Open shopping bag, ${itemCount} items`}
           >
             <ShoppingBag className="h-4 w-4" />
-            <span>Bag</span>
-            <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-bold text-[#080808]">
+            <span className="hidden sm:inline">Bag</span>
+            <span className="flex h-[18px] min-w-[18px] items-center justify-center bg-white px-1 text-[9px] font-bold text-black">
               {itemCount}
             </span>
           </button>
 
           <button
             type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex items-center justify-center p-1.5 text-zinc-300 md:hidden"
-            aria-label="Toggle menu"
+            onClick={() => setMobileOpen((value) => !value)}
+            className="inline-flex h-10 w-9 items-center justify-center text-zinc-200 transition hover:text-white md:hidden"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -111,26 +133,28 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-zinc-800 bg-[#0d0d0d] px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3 text-xs font-medium uppercase tracking-[0.18em] text-zinc-300">
-            <Link href="/shop" onClick={() => setMobileOpen(false)} className="py-1">
-              Catalog
-            </Link>
-            <Link href="/shop?category=outerwear" onClick={() => setMobileOpen(false)} className="py-1">
-              Outerwear
-            </Link>
-            <Link href="/custom-order" onClick={() => setMobileOpen(false)} className="py-1">
-              Custom Atelier
-            </Link>
-            <Link href="/account" onClick={() => setMobileOpen(false)} className="py-1">
-              Customer Dashboard
-            </Link>
+        <div className="border-t border-white/10 bg-[#0b0b0b] px-5 py-6 md:hidden">
+          <nav className="mx-auto flex max-w-7xl flex-col">
+            {links.map((link, index) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className="flex items-center justify-between border-b border-white/10 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300 transition hover:text-white"
+              >
+                <span><span className="mr-4 text-[9px] text-zinc-600">0{index + 1}</span>{link.label}</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            ))}
             {isAdmin && (
-              <Link href="/admin" onClick={() => setMobileOpen(false)} className="py-1 text-white">
-                Admin Dashboard
+              <Link href="/admin" onClick={closeMenu} className="border-b border-white/10 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+                Admin dashboard
               </Link>
             )}
-          </div>
+            <Link href={userEmail ? "/account" : "/auth/login"} onClick={closeMenu} className="py-4 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300">
+              {userEmail ? "My account" : "Sign in / Register"}
+            </Link>
+          </nav>
         </div>
       )}
     </header>
