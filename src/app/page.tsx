@@ -93,6 +93,12 @@ export default async function HomePage() {
               >
                 Create your own
               </Link>
+              <Link
+                href="/lookbook"
+                className="inline-flex min-h-12 items-center border border-white/20 px-6 text-[10px] font-bold uppercase tracking-[0.22em] text-white transition hover:border-white hover:bg-white/10"
+              >
+                View lookbook
+              </Link>
             </div>
           </div>
           <div className="mt-20 flex items-center justify-between border-t border-white/20 pt-5">
