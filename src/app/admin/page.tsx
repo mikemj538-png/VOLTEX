@@ -176,10 +176,11 @@ export default function AdminDashboardPage() {
     .reduce((s, o) => s + Number(o.total), 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="border-b border-zinc-800 pb-6">
-        <p className="text-xs uppercase tracking-[0.25em] text-zinc-500">VOLTEX Operations</p>
-        <h1 className="mt-1 text-3xl font-bold uppercase text-white">Admin Dashboard</h1>
+    <div className="admin-shell mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
+      <div className="relative overflow-hidden border border-white/10 bg-[radial-gradient(ellipse_at_90%_0%,#303030_0%,#111_42%,#090909_80%)] px-6 py-8 sm:px-8 sm:py-10">
+        <p className="text-[9px] font-semibold uppercase tracking-[.3em] text-zinc-500">VOLTEX / Operations</p>
+        <h1 className="mt-3 text-4xl font-black uppercase tracking-[-.06em] text-white sm:text-5xl">Admin Dashboard<span className="text-zinc-600">.</span></h1>
+        <p className="mt-3 max-w-lg text-xs leading-6 text-zinc-400">Manage the collection, review incoming orders and keep the VOLTEX store moving.</p>
       </div>
 
       {statusMsg && (
@@ -188,7 +189,7 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap gap-2 border-b border-zinc-800 pb-4">
+      <div className="mt-6 flex flex-wrap gap-2 border-b border-white/10 pb-4">
         {(
           [
             ["overview", "Overview"],
