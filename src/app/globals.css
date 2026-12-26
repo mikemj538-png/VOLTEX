@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 html,
@@ -11,6 +12,16 @@ body {
   background-color: #080808;
   color: #f4f4f5;
   overflow-x: hidden;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #f4f4f5;
+  color: #080808;
 }
 
 ::-webkit-scrollbar {
@@ -23,10 +34,53 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 4px;
+  background: #292929;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #555;
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[9px] font-semibold uppercase tracking-[0.32em] text-zinc-500;
+  }
+
+  .section-heading {
+    @apply text-3xl font-black uppercase leading-none tracking-[-0.055em] text-white sm:text-5xl;
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms ease;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
