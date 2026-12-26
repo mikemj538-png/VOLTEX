@@ -10,6 +10,7 @@ import { useCart } from "@/context/CartContext";
 const links = [
   { href: "/shop", label: "Shop" },
   { href: "/shop?category=outerwear", label: "Outerwear" },
+  { href: "/lookbook", label: "Lookbook" },
   { href: "/custom-order", label: "Custom atelier" },
 ];
 
