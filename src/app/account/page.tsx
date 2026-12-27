@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import type { CustomOrder, Order, Profile } from "@/types/database";
+import type { CustomOrder, Order, OrderStatus, Profile } from "@/types/database";
 import { formatCurrency } from "@/lib/utils";
+
+const orderStages: OrderStatus[] = ["pending_payment", "confirmed", "in_production", "shipped", "delivered"];
 
 export default function AccountDashboardPage() {
   const router = useRouter();
@@ -125,6 +127,20 @@ export default function AccountDashboardPage() {
                   </div>
                 </div>
 
+                {order.status === "cancelled" ? (
+                  <p className="mt-4 rounded-full border border-red-400/20 bg-red-400/5 px-3 py-2 text-[9px] font-semibold uppercase tracking-[.16em] text-red-200">Order cancelled</p>
+                ) : (
+                  <ol aria-label="Order progress" className="mt-5 grid grid-cols-5 gap-1">
+                    {orderStages.map((stage, index) => {
+                      const currentIndex = orderStages.indexOf(order.status);
+                      const complete = index <= currentIndex;
+                      return <li key={stage} className="min-w-0">
+                        <div className={"h-1 rounded-full " + (complete ? "bg-white" : "bg-white/10")} />
+                        <p className={"mt-2 truncate text-[8px] uppercase tracking-[.08em] " + (stage === order.status ? "text-white" : complete ? "text-zinc-400" : "text-zinc-700")}>{stage.replace("_", " ")}</p>
+                      </li>;
+                    })}
+                  </ol>
+                )}
                 {order.tracking_code && (
                   <p className="mt-3 text-xs text-zinc-300">
                     Tracking Code:{" "}
