@@ -237,7 +237,7 @@ export default function AdminDashboardPage() {
 
       <section aria-label="Store performance" className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
         {[
-          { label: "Revenue recorded", value: formatCurrency(totalRevenue), note: "Non-cancelled orders" },
+          { label: "Order value", value: formatCurrency(totalRevenue), note: "Non-cancelled orders · unpaid included" },
           { label: "Open orders", value: String(openOrders), note: "Awaiting fulfilment" },
           { label: "Low-stock SKUs", value: String(lowStock), note: "Five units or fewer" },
           { label: "Custom requests", value: String(customOrders.length), note: "Atelier queue" },
