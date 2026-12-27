@@ -47,7 +47,10 @@ export default function RegisterPage() {
 
   async function resendConfirmation() {
     if (cooldown > 0) return;
-    const { error: resendError } = await createClient().auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: `${window.location.origin}/auth/callback` } });
+    const requestedNext = new URLSearchParams(window.location.search).get("next");
+    const nextPath = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/account";
+    const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`;
+    const { error: resendError } = await createClient().auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: redirectTo } });
     if (resendError) setError(resendError.message);
     else { setError(null); setCooldown(30); }
   }
