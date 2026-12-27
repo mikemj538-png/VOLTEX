@@ -13,6 +13,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const requestedNext = searchParams.get("next") || "/account";
   const nextPath = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/account";
+  const callbackError = searchParams.get("error");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -32,6 +33,7 @@ function LoginForm() {
       <section className="auth-editorial hidden lg:flex"><div className="absolute inset-0"><CampaignImage src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=90" alt="VOLTEX editorial campaign" sizes="(min-width: 1024px) 55vw, 0px" priority className="object-cover object-center" /></div><div className="auth-editorial-copy"><p className="eyebrow text-white/60">VOLTEX / Member access</p><h1>Enter a<br/><span>different</span><br/>perspective.</h1><p>Considered pieces. Personal expression. A uniform of your own.</p><span className="auth-editorial-index">COLLECTION 001 — VOLTEX</span></div></section>
       <section className="flex min-h-[75vh] items-center justify-center px-5 py-16 sm:px-10"><div className="w-full max-w-[420px]">
         <p className="eyebrow">VOLTEX / Your account</p><h2 className="mt-4 text-4xl font-bold uppercase leading-[.95] tracking-editorial text-white">Welcome<br/>back<span className="text-zinc-600">.</span></h2><p className="mt-4 text-sm text-zinc-400">Sign in to continue to your account or checkout.</p>
+        {callbackError && <div role="alert" className="mt-6 border-l-2 border-amber-300 bg-amber-950/20 px-4 py-3 text-xs leading-5 text-amber-100">{callbackError === "verification_link_expired" ? "That verification link has expired. Request a new one or sign in." : "That verification link is invalid. Please try again."}</div>}
         {error && <div role="alert" className="mt-6 border-l-2 border-red-400 bg-red-950/30 px-4 py-3 text-xs leading-5 text-red-200">{error}</div>}
         <form onSubmit={handleLogin} className="mt-8 space-y-5">
           <label className="block"><span className="eyebrow">Email address</span><input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="auth-input mt-2" placeholder="you@example.com"/></label>
