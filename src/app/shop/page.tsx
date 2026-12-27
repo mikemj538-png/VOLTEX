@@ -7,7 +7,7 @@ import { ProductCard } from "@/components/ProductCard";
 export const revalidate = 30;
 
 interface ShopPageProps {
-  searchParams: Promise<{ q?: string; category?: string; sort?: string; inStock?: string }>;
+  searchParams: Promise<{ q?: string; category?: string; sort?: string; inStock?: string; size?: string; minPrice?: string; maxPrice?: string }>;
 }
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
@@ -16,6 +16,9 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   const categorySlug = (params.category ?? "").trim();
   const sort = params.sort ?? "newest";
   const inStockOnly = params.inStock === "true";
+  const size = (params.size ?? "").trim();
+  const minPrice = params.minPrice ? Number(params.minPrice) : null;
+  const maxPrice = params.maxPrice ? Number(params.maxPrice) : null;
   const supabase = await createClient();
 
   const { data: categoriesData } = await supabase.from("categories").select("*").order("name", { ascending: true });
@@ -25,6 +28,9 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   if (categorySlug) query = query.eq("categories.slug", categorySlug);
   if (q) query = query.or(`name.ilike.%${q}%,description.ilike.%${q}%`);
   if (inStockOnly) query = query.gt("stock_quantity", 0);
+  if (size) query = query.contains("sizes", [size]);
+  if (minPrice !== null && Number.isFinite(minPrice) && minPrice >= 0) query = query.gte("price", minPrice);
+  if (maxPrice !== null && Number.isFinite(maxPrice) && maxPrice >= 0) query = query.lte("price", maxPrice);
   if (sort === "price_asc") query = query.order("price", { ascending: true });
   else if (sort === "price_desc") query = query.order("price", { ascending: false });
   else query = query.order("created_at", { ascending: false });
@@ -57,12 +63,18 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         <form method="GET" className="grid gap-3 border border-white/10 bg-[#101010] p-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_auto] lg:items-center">
           <label className="relative block">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-600" />
-            <input type="text" name="q" defaultValue={q} placeholder="Search the collection" className="w-full border border-white/10 bg-[#080808] py-3 pl-10 pr-3 text-xs text-white placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none" />
+            <input type="text" name="q" defaultValue={q} placeholder="Search the collection" className="w-full rounded-xl border border-white/10 bg-[#080808] py-3 pl-10 pr-3 text-xs text-white placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none" />
           </label>
           <select name="category" defaultValue={categorySlug} className="border border-white/10 bg-[#080808] px-3 py-3 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none">
             <option value="">All categories</option>
             {categories.map((cat) => <option key={cat.id} value={cat.slug}>{cat.name}</option>)}
           </select>
+          <select name="size" defaultValue={size} className="rounded-xl border border-white/10 bg-[#080808] px-3 py-3 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none">
+            <option value="">All sizes</option>
+            {["XS","S","M","L","XL","XXL","ONE SIZE","EU 39","EU 40","EU 41","EU 42","EU 43","EU 44"].map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+          <input type="number" name="minPrice" min="0" step="1" defaultValue={params.minPrice ?? ""} placeholder="Min price" aria-label="Minimum price" className="rounded-xl border border-white/10 bg-[#080808] px-3 py-3 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none" />
+          <input type="number" name="maxPrice" min="0" step="1" defaultValue={params.maxPrice ?? ""} placeholder="Max price" aria-label="Maximum price" className="rounded-xl border border-white/10 bg-[#080808] px-3 py-3 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none" />
           <select name="sort" defaultValue={sort} className="border border-white/10 bg-[#080808] px-3 py-3 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none">
             <option value="newest">Sort: Newest</option>
             <option value="price_asc">Price: Low to High</option>
@@ -71,7 +83,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           <button type="submit" className="inline-flex items-center justify-center gap-2 bg-white px-5 py-3 text-[9px] font-bold uppercase tracking-[.2em] text-black transition hover:bg-zinc-300"><SlidersHorizontal className="h-3.5 w-3.5" /> Apply</button>
           <label className="flex items-center gap-2 text-[10px] text-zinc-500 sm:col-span-2 lg:col-span-4">
             <input type="checkbox" name="inStock" value="true" defaultChecked={inStockOnly} className="h-3.5 w-3.5 accent-white" /> Show available pieces only
-            {(q || categorySlug || inStockOnly || sort !== "newest") && <Link href="/shop" className="ml-auto underline underline-offset-4 hover:text-white">Clear filters</Link>}
+            {(q || categorySlug || inStockOnly || sort !== "newest" || size || params.minPrice || params.maxPrice) && <Link href="/shop" className="ml-auto underline underline-offset-4 hover:text-white">Clear filters</Link>}
           </label>
         </form>
 
