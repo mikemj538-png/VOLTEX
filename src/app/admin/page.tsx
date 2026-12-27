@@ -151,17 +151,21 @@ export default function AdminDashboardPage() {
   }
 
   async function handleOrderUpdate(orderId: string, status: string, trackingCode: string) {
-    const res = await fetch("/api/admin/orders", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: orderId, status, trackingCode }),
-    });
-    if (res.ok) {
+    const previous = orders;
+    setOrders((current) => current.map((order) => order.id === orderId ? { ...order, status: status as Order["status"], tracking_code: trackingCode } : order));
+    try {
+      const res = await fetch("/api/admin/orders", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: orderId, status, trackingCode }),
+      });
+      const payload: { order?: Order; error?: string } = await res.json();
+      if (!res.ok || !payload.order) throw new Error(payload.error ?? "Order update failed.");
+      setOrders((current) => current.map((order) => order.id === orderId ? { ...order, ...payload.order } : order));
       setStatusMsg("Order updated.");
-      await loadAll();
-    } else {
-      const payload: { error?: string } = await res.json();
-      setStatusMsg(payload.error ?? "Order update failed.");
+    } catch (cause) {
+      setOrders(previous);
+      setStatusMsg(cause instanceof Error ? cause.message : "Order update failed; changes were reverted.");
     }
   }
 
@@ -171,17 +175,21 @@ export default function AdminDashboardPage() {
     quotedPrice: number | null,
     adminNotes: string
   ) {
-    const res = await fetch("/api/admin/custom-orders", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status, quotedPrice, adminNotes }),
-    });
-    if (res.ok) {
+    const previous = customOrders;
+    setCustomOrders((current) => current.map((request) => request.id === id ? { ...request, status: status as CustomOrder["status"], quoted_price: quotedPrice, admin_notes: adminNotes } : request));
+    try {
+      const res = await fetch("/api/admin/custom-orders", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status, quotedPrice, adminNotes }),
+      });
+      const payload: { customOrder?: CustomOrder; error?: string } = await res.json();
+      if (!res.ok || !payload.customOrder) throw new Error(payload.error ?? "Custom request update failed.");
+      setCustomOrders((current) => current.map((request) => request.id === id ? { ...request, ...payload.customOrder } : request));
       setStatusMsg("Custom request updated.");
-      await loadAll();
-    } else {
-      const payload: { error?: string } = await res.json();
-      setStatusMsg(payload.error ?? "Custom request update failed.");
+    } catch (cause) {
+      setCustomOrders(previous);
+      setStatusMsg(cause instanceof Error ? cause.message : "Custom request update failed; changes were reverted.");
     }
   }
 
