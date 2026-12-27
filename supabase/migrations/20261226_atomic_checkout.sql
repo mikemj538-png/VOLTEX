@@ -75,7 +75,10 @@ BEGIN
     WHERE code = v_code
     FOR UPDATE;
 
-    IF NOT FOUND OR NOT v_discount.is_active THEN
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'DISCOUNT_INVALID';
+    END IF;
+    IF NOT v_discount.is_active THEN
       RAISE EXCEPTION 'DISCOUNT_INVALID';
     END IF;
     IF v_discount.expires_at IS NOT NULL AND v_discount.expires_at < now() THEN
