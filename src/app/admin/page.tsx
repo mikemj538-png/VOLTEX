@@ -113,12 +113,23 @@ export default function AdminDashboardPage() {
   }
 
   async function handleStockChange(productId: string, nextStock: number) {
-    await fetch("/api/admin/products", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: productId, stockQuantity: Math.max(0, nextStock) }),
-    });
-    await loadAll();
+    const previous = products;
+    const safeStock = Math.max(0, nextStock);
+    setProducts((current) => current.map((product) => product.id === productId ? { ...product, stock_quantity: safeStock } : product));
+    try {
+      const response = await fetch("/api/admin/products", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: productId, stockQuantity: safeStock }),
+      });
+      const payload: { product?: Product; error?: string } = await response.json();
+      if (!response.ok || !payload.product) throw new Error(payload.error ?? "Inventory update failed.");
+      setProducts((current) => current.map((product) => product.id === productId ? { ...product, ...payload.product } : product));
+      setStatusMsg("Inventory updated.");
+    } catch (cause) {
+      setProducts(previous);
+      setStatusMsg(cause instanceof Error ? cause.message : "Inventory update failed; changes were reverted.");
+    }
   }
 
   async function handleOrderUpdate(orderId: string, status: string, trackingCode: string) {
@@ -130,6 +141,9 @@ export default function AdminDashboardPage() {
     if (res.ok) {
       setStatusMsg("Order updated.");
       await loadAll();
+    } else {
+      const payload: { error?: string } = await res.json();
+      setStatusMsg(payload.error ?? "Order update failed.");
     }
   }
 
@@ -147,6 +161,9 @@ export default function AdminDashboardPage() {
     if (res.ok) {
       setStatusMsg("Custom request updated.");
       await loadAll();
+    } else {
+      const payload: { error?: string } = await res.json();
+      setStatusMsg(payload.error ?? "Custom request update failed.");
     }
   }
 
