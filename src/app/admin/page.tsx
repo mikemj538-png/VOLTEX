@@ -174,6 +174,8 @@ export default function AdminDashboardPage() {
   const totalRevenue = orders
     .filter((o) => o.status !== "cancelled")
     .reduce((s, o) => s + Number(o.total), 0);
+  const openOrders = orders.filter((o) => !["delivered", "cancelled"].includes(o.status)).length;
+  const lowStock = products.filter((p) => p.stock_quantity <= 5).length;
 
   return (
     <div className="admin-shell mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
@@ -189,6 +191,25 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
+
+      <section aria-label="Store performance" className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
+        {[
+          { label: "Revenue recorded", value: formatCurrency(totalRevenue), note: "Non-cancelled orders" },
+          { label: "Open orders", value: String(openOrders), note: "Awaiting fulfilment" },
+          { label: "Low-stock SKUs", value: String(lowStock), note: "Five units or fewer" },
+          { label: "Custom requests", value: String(customOrders.length), note: "Atelier queue" },
+        ].map((metric) => (
+          <div key={metric.label} className="min-w-0 bg-[#101010] px-4 py-5 sm:px-6">
+            <p className="text-[9px] font-semibold uppercase tracking-[.18em] text-zinc-500">{metric.label}</p>
+            <p className="mono-data mt-3 truncate text-2xl font-semibold tracking-tight text-white sm:text-3xl">{metric.value}</p>
+            <p className="mt-2 text-[10px] text-zinc-600">{metric.note}</p>
+          </div>
+        ))}
+      </section>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#101010] px-4 py-3">
+        <div><p className="eyebrow">Workspace / Operations</p><p className="mt-1 text-xs text-zinc-400">Review and manage live store data.</p></div>
+        <span className="mono-data text-[10px] text-zinc-500">{products.length} PRODUCTS · {orders.length} ORDERS · {customers.length} CUSTOMERS</span>
+      </div>
       <div className="mt-6 flex flex-wrap gap-2 border-b border-white/10 pb-4">
         {(
           [
@@ -203,7 +224,7 @@ export default function AdminDashboardPage() {
             key={key}
             type="button"
             onClick={() => setTab(key)}
-            className={`border px-4 py-2 text-xs uppercase tracking-wider transition ${
+            className={`rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-wider transition ${
               tab === key
                 ? "border-zinc-100 bg-zinc-100 font-semibold text-[#080808]"
                 : "border-zinc-800 bg-[#121212] text-zinc-300 hover:border-zinc-600"
@@ -218,19 +239,19 @@ export default function AdminDashboardPage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="border border-zinc-800 bg-[#121212] p-5">
             <p className="text-xs uppercase text-zinc-500">Order Volume</p>
-            <p className="mt-2 text-2xl font-bold text-white">{formatCurrency(totalRevenue)}</p>
+            <p className="mono-data mt-2 text-2xl font-bold text-white">{formatCurrency(totalRevenue)}</p>
           </div>
           <div className="border border-zinc-800 bg-[#121212] p-5">
             <p className="text-xs uppercase text-zinc-500">Orders</p>
-            <p className="mt-2 text-2xl font-bold text-white">{orders.length}</p>
+            <p className="mono-data mt-2 text-2xl font-bold text-white">{orders.length}</p>
           </div>
           <div className="border border-zinc-800 bg-[#121212] p-5">
             <p className="text-xs uppercase text-zinc-500">Active Products</p>
-            <p className="mt-2 text-2xl font-bold text-white">{products.length}</p>
+            <p className="mono-data mt-2 text-2xl font-bold text-white">{products.length}</p>
           </div>
           <div className="border border-zinc-800 bg-[#121212] p-5">
             <p className="text-xs uppercase text-zinc-500">Custom Requests</p>
-            <p className="mt-2 text-2xl font-bold text-white">{customOrders.length}</p>
+            <p className="mono-data mt-2 text-2xl font-bold text-white">{customOrders.length}</p>
           </div>
         </div>
       )}
