@@ -5,18 +5,32 @@
 :root {
   color-scheme: dark;
   scroll-behavior: smooth;
+  --voltex-bg: #080808;
+  --voltex-surface: #111111;
+  --voltex-elevated: #171717;
+  --voltex-line: rgba(255, 255, 255, 0.1);
+  --voltex-text: #f4f4f5;
+  --voltex-muted: #a1a1aa;
+  --voltex-subtle: #8b8b95;
+  --voltex-motion: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 html,
 body {
-  background-color: #080808;
-  color: #f4f4f5;
-  overflow-x: hidden;
+  min-height: 100%;
+  background: var(--voltex-bg);
+  color: var(--voltex-text);
+  overflow-x: clip;
 }
 
 body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
 }
 
 ::selection {
@@ -42,13 +56,38 @@ body {
   background: #555;
 }
 
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid #f4f4f5;
+  outline-offset: 3px;
+}
+
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
 @layer components {
   .eyebrow {
-    @apply text-[9px] font-semibold uppercase tracking-[0.32em] text-zinc-500;
+    @apply text-[9px] font-semibold uppercase tracking-[0.32em];
+    color: var(--voltex-subtle);
   }
 
   .section-heading {
-    @apply text-3xl font-black uppercase leading-none tracking-[-0.055em] text-white sm:text-5xl;
+    @apply text-3xl font-bold uppercase leading-[0.96] tracking-editorial text-white sm:text-5xl;
   }
 
   .nav-link {
@@ -65,12 +104,52 @@ body {
     content: "";
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 220ms ease;
+    transition: transform 200ms var(--voltex-motion);
   }
 
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+
+  .mono-data {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.015em;
+  }
+
+  .architectural-panel {
+    border: 1px solid var(--voltex-line);
+    background: var(--voltex-surface);
+    box-shadow: none;
+  }
+
+  .tactile-transition {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 200ms;
+    transition-timing-function: var(--voltex-motion);
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #151515;
+  }
+
+  .skeleton::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.055), transparent);
+    content: "";
+    transform: translateX(-100%);
+    animation: voltex-shimmer 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes voltex-shimmer {
+  to {
+    transform: translateX(100%);
   }
 }
 
@@ -83,36 +162,34 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
 
-
-/* VOLTEX editorial storefront */
-:focus-visible {
-  outline: 2px solid #e4e4e7;
-  outline-offset: 3px;
+  .skeleton::after {
+    animation: none;
+  }
 }
 
 .admin-shell input,
 .admin-shell select,
 .admin-shell textarea {
-  min-height: 42px;
-  border: 1px solid rgba(255,255,255,.12);
+  min-height: 44px;
+  border: 1px solid var(--voltex-line);
   background: #090909;
   padding: 10px 12px;
-  color: #f4f4f5;
+  color: var(--voltex-text);
   font-size: 12px;
-  transition: border-color 180ms ease, background 180ms ease;
+  transition: border-color 200ms var(--voltex-motion), background 200ms var(--voltex-motion);
 }
 
 .admin-shell input:focus,
 .admin-shell select:focus,
 .admin-shell textarea:focus {
-  border-color: rgba(255,255,255,.55);
-  outline: none;
+  border-color: rgba(255,255,255,.65);
+  outline: 2px solid #f4f4f5;
+  outline-offset: 2px;
 }
 
 .admin-shell button {
-  transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+  transition: border-color 200ms var(--voltex-motion), background 200ms var(--voltex-motion), color 200ms var(--voltex-motion), transform 200ms var(--voltex-motion);
 }
 
 .admin-shell button:active {
@@ -120,7 +197,7 @@ body {
 }
 
 .admin-shell table tbody tr {
-  transition: background 160ms ease;
+  transition: background 160ms var(--voltex-motion);
 }
 
 .admin-shell table tbody tr:hover {
@@ -128,7 +205,7 @@ body {
 }
 
 .admin-shell > div:nth-of-type(2) > button {
-  min-height: 40px;
+  min-height: 44px;
   letter-spacing: .12em;
 }
 
