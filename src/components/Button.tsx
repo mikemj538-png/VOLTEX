@@ -22,7 +22,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   { variant = "primary", shine = variant === "primary", className, children, ...props }, ref
 ) {
   return (
-    <button ref={ref} className={cn("voltex-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-[10px] font-bold uppercase tracking-[.18em] transition-all duration-250 ease-out disabled:cursor-not-allowed disabled:opacity-45", styles[variant], className)} {...props}>
+    <button ref={ref} className={cn("voltex-control group relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-[10px] font-bold uppercase tracking-[.18em] transition-all duration-250 ease-out disabled:cursor-not-allowed disabled:opacity-45", styles[variant], className)} {...props}>
       <span>{children}</span>
       {variant === "primary" && <MoveUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
       {shine && <span aria-hidden="true" className="voltex-control-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-[22deg] bg-gradient-to-r from-transparent via-white/80 to-transparent opacity-0" />}
