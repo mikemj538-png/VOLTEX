@@ -222,3 +222,81 @@ textarea {
     min-width: 620px;
   }
 }
+
+
+/* Hero CTA craft details */
+.voltex-hero-primary,
+.voltex-hero-secondary,
+.voltex-hero-tertiary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voltex-hero-primary .voltex-button-shine {
+  transform: translateX(-180%) skewX(-22deg);
+  transition: opacity 180ms ease-out;
+}
+
+.voltex-hero-primary:hover .voltex-button-shine,
+.voltex-hero-primary:focus-visible .voltex-button-shine {
+  opacity: .85;
+  animation: voltex-liquid-shine 850ms cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.voltex-hero-secondary::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255,255,255,.08), rgba(255,255,255,.42), rgba(255,255,255,.08));
+  content: "";
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+
+.voltex-hero-secondary:hover::before,
+.voltex-hero-secondary:focus-visible::before {
+  opacity: 1;
+}
+
+.voltex-hero-tertiary .voltex-link-underline {
+  position: relative;
+  padding-block: 5px;
+}
+
+.voltex-hero-tertiary .voltex-link-underline::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease-out;
+}
+
+.voltex-hero-tertiary:hover .voltex-link-underline::after,
+.voltex-hero-tertiary:focus-visible .voltex-link-underline::after {
+  transform: scaleX(1);
+}
+
+@keyframes voltex-liquid-shine {
+  0% { transform: translateX(-180%) skewX(-22deg); }
+  100% { transform: translateX(520%) skewX(-22deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voltex-hero-primary:hover,
+  .voltex-hero-primary:active,
+  .voltex-hero-secondary:hover,
+  .voltex-hero-secondary:active {
+    transform: none;
+  }
+
+  .voltex-hero-primary:hover .voltex-button-shine,
+  .voltex-hero-primary:focus-visible .voltex-button-shine {
+    animation: none;
+    opacity: 0;
+  }
+}
