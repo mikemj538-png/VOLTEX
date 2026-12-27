@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
+import { CampaignImage } from "@/components/CampaignImage";
 
 const stories = [
   {
@@ -39,14 +40,7 @@ export default function LookbookPage() {
       <section className="relative isolate flex min-h-[520px] items-end border-b border-white/10 bg-[#090909] sm:min-h-[650px]">
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25)),linear-gradient(0deg,#080808,transparent_55%)]" />
         <div className="absolute inset-0 -z-20">
-          <Image
-            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2200&q=90"
-            alt="VOLTEX editorial fashion campaign"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-center opacity-65"
-          />
+          <CampaignImage src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2200&q=90" alt="VOLTEX editorial fashion campaign" sizes="100vw" priority className="object-cover object-center opacity-65" />
         </div>
         <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-24 lg:px-10">
           <div className="mb-7 flex items-center gap-3">
@@ -79,14 +73,7 @@ export default function LookbookPage() {
           {stories.map((story) => (
             <article key={story.number} className={`group ${story.className}`}>
               <div className="relative aspect-[4/5] overflow-hidden bg-[#151515] sm:aspect-[5/4]">
-                <Image
-                  src={story.image}
-                  alt={story.title}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 768px) 100vw, 60vw"
-                  className="object-cover transition duration-700 group-hover:scale-[1.035]"
-                />
+                <CampaignImage src={story.image} alt={story.title} sizes="(max-width: 768px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10" />
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                   <div className="mb-4 flex items-center justify-between border-b border-white/30 pb-3">
