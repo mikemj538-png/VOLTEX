@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/types/database";
 import { formatCurrency } from "@/lib/utils";
 import { AddToCartButton } from "@/components/AddToCartButton";
+import { CampaignImage } from "@/components/CampaignImage";
 
 export const revalidate = 30;
 
@@ -39,15 +39,17 @@ export default async function ProductDetailPage({
       <div className="grid gap-10 py-8 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 lg:py-12">
         <div className="grid gap-3 sm:grid-cols-[1fr_100px]">
           <div className="relative aspect-[4/5] overflow-hidden bg-[#151515]">
-            <Image src={product.image_url} alt={product.name} fill priority unoptimized sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
+            <CampaignImage src={product.image_url} alt={product.name} sizes="(max-width: 1024px) 100vw, 55vw" priority />
           </div>
           <div className="hidden flex-col gap-3 sm:flex">
             <div className="relative aspect-[4/5] overflow-hidden bg-[#151515]">
-              <Image src={product.image_url} alt={product.name} fill unoptimized sizes="100px" className="object-cover opacity-70" />
+              <CampaignImage src={product.gallery_urls?.[0] ?? product.image_url} alt={`${product.name} alternate view`} sizes="100px" className="object-cover opacity-85" />
             </div>
-            <div className="flex aspect-[4/5] items-center justify-center border border-white/10 bg-[#101010] p-3 text-center">
-              <span className="text-[9px] font-semibold uppercase leading-5 tracking-[.2em] text-zinc-500">VOLTEX<br/>Edition</span>
-            </div>
+            {product.gallery_urls?.slice(1, 3).map((image, index) => (
+              <div key={`${image}-${index}`} className="relative aspect-[4/5] overflow-hidden bg-[#151515]">
+                <CampaignImage src={image} alt={`${product.name} gallery view ${index + 2}`} sizes="100px" />
+              </div>
+            ))}
           </div>
         </div>
 
