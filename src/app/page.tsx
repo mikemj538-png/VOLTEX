@@ -4,6 +4,7 @@ import { ArrowDownRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/types/database";
 import { ProductCard } from "@/components/ProductCard";
+import { CampaignImage } from "@/components/CampaignImage";
 
 export const revalidate = 60;
 
@@ -50,13 +51,9 @@ export default async function HomePage() {
     <div className="overflow-hidden">
       <section className="voltex-hero relative isolate flex min-h-[680px] items-end border-b border-white/10 sm:min-h-[760px]">
         <div className="absolute inset-0 -z-20 bg-[#090909]" />
-        <div
-          className="absolute inset-0 -z-10 bg-cover bg-[center_35%] opacity-65"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2200&q=90')",
-          }}
-        />
+        <div className="absolute inset-0 -z-10 opacity-65">
+          <CampaignImage src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2200&q=90" alt="VOLTEX dark streetwear campaign" sizes="100vw" priority className="object-cover object-center" />
+        </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/55 to-black/10" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080808] via-transparent to-black/20" />
 
@@ -137,11 +134,7 @@ export default async function HomePage() {
               key={collection.number}
               className="collection-tile group relative min-h-[420px] overflow-hidden bg-zinc-900 sm:min-h-[500px]"
             >
-              <img
-                src={collection.image}
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-90"
-              />
+              <CampaignImage src={collection.image} alt={collection.name} sizes="(max-width: 768px) 100vw, 33vw" className="object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-90" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/10" />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                 <div className="mb-4 flex items-center justify-between border-b border-white/30 pb-3">
