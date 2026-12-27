@@ -39,12 +39,12 @@ export default function CustomOrderPage() {
       let referenceImageUrl: string | null = null;
 
       if (file) {
-        if (file.size > 5 * 1024 * 1024) {
-          setError("Reference image must be 5 MB or smaller.");
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+          setError("Choose a PNG, JPG or WEBP image no larger than 5 MB.");
           setSubmitting(false);
           return;
         }
-        const ext = file.name.split(".").pop() || "png";
+        const ext = file.type === "image/jpeg" ? "jpg" : file.type === "image/webp" ? "webp" : "png";
         const path = `${user.id}/${Date.now()}.${ext}`;
         const { error: uploadError } = await supabase.storage
           .from("custom-designs")
@@ -118,8 +118,7 @@ export default function CustomOrderPage() {
       <p className="text-xs uppercase tracking-[0.25em] text-zinc-500">Bespoke Commissions</p>
       <h1 className="mt-2 text-3xl font-bold uppercase text-white">Custom Clothing Request</h1>
       <p className="mt-2 text-sm text-zinc-400">
-        Submit your garment specifications and upload a reference design image (stored securely in
-        Supabase Storage).
+        Submit garment specifications and attach a reference image to your atelier request.
       </p>
 
       <form
