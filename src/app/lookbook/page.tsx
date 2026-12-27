@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import { CampaignImage } from "@/components/CampaignImage";
 
