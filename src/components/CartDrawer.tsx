@@ -4,6 +4,7 @@ import Link from "next/link";
 import { X, Plus, Minus, Trash2, ArrowUpRight, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatCurrency } from "@/lib/utils";
+import { CampaignImage } from "@/components/CampaignImage";
 
 export function CartDrawer() {
   const { items, isOpen, closeCart, updateQuantity, removeItem, subtotal } = useCart();
@@ -30,7 +31,7 @@ export function CartDrawer() {
             </div>
           ) : items.map((item) => (
             <article key={`${item.productId}-${item.size}-${item.color}`} className="flex gap-4 border border-white/10 bg-[#111] p-3">
-              <img src={item.image_url} alt={item.name} className="h-28 w-24 shrink-0 bg-zinc-900 object-cover" />
+              <div className="relative h-28 w-24 shrink-0 bg-zinc-900"><CampaignImage src={item.image_url} alt={item.name} sizes="96px" /></div>
               <div className="flex min-w-0 flex-1 flex-col justify-between">
                 <div>
                   <div className="flex items-start justify-between gap-3">
