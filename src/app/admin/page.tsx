@@ -132,6 +132,24 @@ export default function AdminDashboardPage() {
     }
   }
 
+  async function handleArchiveProduct(productId: string) {
+    const previous = products;
+    setProducts((current) => current.map((product) => product.id === productId ? { ...product, is_active: false } : product));
+    try {
+      const response = await fetch("/api/admin/products", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: productId }),
+      });
+      const payload: { error?: string } = await response.json();
+      if (!response.ok) throw new Error(payload.error ?? "Could not archive product.");
+      setStatusMsg("Product archived from the storefront.");
+    } catch (cause) {
+      setProducts(previous);
+      setStatusMsg(cause instanceof Error ? cause.message : "Archive failed; product restored.");
+    }
+  }
+
   async function handleOrderUpdate(orderId: string, status: string, trackingCode: string) {
     const res = await fetch("/api/admin/orders", {
       method: "PATCH",
@@ -349,6 +367,7 @@ export default function AdminDashboardPage() {
                   <th className="px-4 py-3">Price</th>
                   <th className="px-4 py-3">Inventory</th>
                   <th className="px-4 py-3">Quick Adjust</th>
+                  <th className="px-4 py-3">Store status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-800/80">
@@ -372,6 +391,9 @@ export default function AdminDashboardPage() {
                       >
                         +5
                       </button>
+                    </td>
+                    <td className="px-4 py-3">
+                      {p.is_active ? <button type="button" onClick={() => handleArchiveProduct(p.id)} className="rounded-full border border-white/15 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-widest text-zinc-300 hover:border-red-300/50 hover:text-red-200">Archive</button> : <span className="text-[9px] uppercase tracking-widest text-zinc-600">Archived</span>}
                     </td>
                   </tr>
                 ))}
