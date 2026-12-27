@@ -5,6 +5,7 @@ import type { Product } from "@/types/database";
 import { formatCurrency } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { CampaignImage } from "@/components/CampaignImage";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -28,7 +29,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group flex min-w-0 flex-col">
       <div className="relative overflow-hidden bg-[#151515]">
         <Link href={`/product/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden" aria-label={`View ${product.name}`}>
-          <img src={product.image_url} alt={product.name} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.045]" />
+          <CampaignImage src={product.image_url} alt={product.name} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.045]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
         </Link>
         <span className="absolute left-3 top-3 border border-white/20 bg-black/55 px-2.5 py-1.5 text-[8px] font-semibold uppercase tracking-[.18em] text-zinc-200 backdrop-blur-sm">
