@@ -106,3 +106,20 @@ export async function PATCH(request: Request) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ product: data });
 }
+
+export async function DELETE(request: Request) {
+  const adminUser = await requireAdmin();
+  if (!adminUser) return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+  const parsed = z.object({ id: z.string().uuid() }).safeParse(await request.json());
+  if (!parsed.success) return NextResponse.json({ error: "Invalid product identifier." }, { status: 400 });
+
+  const admin = createAdminClient();
+  const { data, error } = await admin
+    .from("products")
+    .update({ is_active: false })
+    .eq("id", parsed.data.id)
+    .select()
+    .single();
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json({ product: data, message: "Product archived." });
+}
