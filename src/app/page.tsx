@@ -79,25 +79,26 @@ export default async function HomePage() {
               A different perspective on everyday streetwear. Considered
               silhouettes, confident details and pieces made to move with you.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href="/shop"
-                className="group inline-flex min-h-12 items-center gap-8 bg-white px-6 text-[10px] font-bold uppercase tracking-[0.22em] text-black transition hover:bg-zinc-200"
+                className="voltex-hero-primary group relative inline-flex min-h-14 w-full items-center justify-center gap-7 overflow-hidden rounded-full bg-white px-7 text-[10px] font-bold uppercase tracking-[0.2em] text-black shadow-[0_8px_30px_rgba(0,0,0,.18)] transition-all duration-300 ease-out hover:scale-[1.03] hover:bg-zinc-100 active:scale-[0.98] sm:w-auto"
               >
-                Explore the collection
-                <MoveUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <span className="relative z-10">Explore the collection</span>
+                <MoveUpRight className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <span aria-hidden="true" className="voltex-button-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-[22deg] bg-gradient-to-r from-transparent via-white/80 to-transparent opacity-0" />
               </Link>
               <Link
                 href="/custom-order"
-                className="inline-flex min-h-12 items-center border border-white/40 px-6 text-[10px] font-bold uppercase tracking-[0.22em] text-white transition hover:border-white hover:bg-white/10"
+                className="voltex-hero-secondary group relative isolate inline-flex min-h-14 w-full items-center justify-center overflow-hidden rounded-full border border-white/25 bg-black/25 px-7 text-[10px] font-bold uppercase tracking-[0.2em] text-white/95 backdrop-blur-md transition-all duration-300 ease-out hover:scale-[1.03] hover:border-white/70 hover:bg-white/[0.08] hover:shadow-[0_0_24px_rgba(255,255,255,.10)] active:scale-[0.98] sm:w-auto"
               >
-                Create your own
+                <span className="relative z-10">Create your own</span>
               </Link>
               <Link
                 href="/lookbook"
-                className="inline-flex min-h-12 items-center border border-white/20 px-6 text-[10px] font-bold uppercase tracking-[0.22em] text-white transition hover:border-white hover:bg-white/10"
+                className="voltex-hero-tertiary group inline-flex min-h-12 items-center justify-center self-center px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/85 transition-colors duration-300 ease-out hover:text-white sm:ml-2 sm:self-auto"
               >
-                View lookbook
+                <span className="voltex-link-underline">View lookbook</span>
               </Link>
             </div>
           </div>
