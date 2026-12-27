@@ -61,18 +61,33 @@ export async function POST(request: Request) {
     const productMap = new Map(products.map((p) => [p.id, p]));
 
     let subtotal = 0;
-    const normalizedItems = [];
+    const normalizedItems: {
+      product_id: string;
+      product_name: string;
+      product_image: string;
+      unit_price: number;
+      quantity: number;
+      selected_size: string;
+      selected_color: string;
+    }[] = [];
+    const requestedByProduct = new Map<string, number>();
+    for (const item of parsed.data.items) {
+      requestedByProduct.set(item.productId, (requestedByProduct.get(item.productId) ?? 0) + item.quantity);
+    }
+    for (const [productId, requestedQuantity] of requestedByProduct) {
+      const product = productMap.get(productId);
+      if (!product || product.stock_quantity < requestedQuantity) {
+        return NextResponse.json({ error: "Insufficient stock for " + (product?.name ?? "a selected product") + "." }, { status: 400 });
+      }
+    }
 
     for (const item of parsed.data.items) {
       const product = productMap.get(item.productId);
       if (!product) {
         return NextResponse.json({ error: "Product not found." }, { status: 400 });
       }
-      if (product.stock_quantity < item.quantity) {
-        return NextResponse.json(
-          { error: `Insufficient stock for ${product.name}. Only ${product.stock_quantity} left.` },
-          { status: 400 }
-        );
+      if (!product.sizes.includes(item.size) || !product.colors.includes(item.color)) {
+        return NextResponse.json({ error: "The selected size or color is unavailable for " + product.name + "." }, { status: 400 });
       }
 
       const lineTotal = Number(product.price) * item.quantity;
@@ -95,31 +110,37 @@ export async function POST(request: Request) {
 
     if (parsed.data.discountCode) {
       const code = parsed.data.discountCode.toUpperCase();
-      const { data: discount } = await admin
+      const { data: discount, error: discountError } = await admin
         .from("discount_codes")
         .select("*")
         .eq("code", code)
-        .eq("is_active", true)
         .maybeSingle();
 
-      if (
-        discount &&
-        (!discount.expires_at || new Date(discount.expires_at) >= new Date()) &&
-        (discount.max_uses === null || discount.uses_count < discount.max_uses) &&
-        subtotal >= Number(discount.min_order_amount)
-      ) {
-        const raw =
-          discount.discount_type === "percentage"
-            ? (subtotal * Number(discount.discount_value)) / 100
-            : Number(discount.discount_value);
-        discountAmount = Math.min(subtotal, Number(raw.toFixed(2)));
-        appliedCode = discount.code;
-
-        await admin
-          .from("discount_codes")
-          .update({ uses_count: discount.uses_count + 1 })
-          .eq("id", discount.id);
+      if (discountError || !discount || !discount.is_active) {
+        return NextResponse.json({ error: "Discount code not found or inactive." }, { status: 400 });
       }
+      if (discount.expires_at && new Date(discount.expires_at) < new Date()) {
+        return NextResponse.json({ error: "This discount code has expired." }, { status: 400 });
+      }
+      if (discount.max_uses !== null && discount.uses_count >= discount.max_uses) {
+        return NextResponse.json({ error: "Discount usage limit reached." }, { status: 400 });
+      }
+      if (subtotal < Number(discount.min_order_amount)) {
+        return NextResponse.json({ error: "Minimum order of $" + Number(discount.min_order_amount).toFixed(2) + " required for this code." }, { status: 400 });
+      }
+
+      const raw = discount.discount_type === "percentage"
+        ? (subtotal * Number(discount.discount_value)) / 100
+        : Number(discount.discount_value);
+      discountAmount = Math.min(subtotal, Number(raw.toFixed(2)));
+      appliedCode = discount.code;
+
+      const { error: usageError } = await admin
+        .from("discount_codes")
+        .update({ uses_count: discount.uses_count + 1 })
+        .eq("id", discount.id)
+        .lt("uses_count", discount.max_uses ?? Number.MAX_SAFE_INTEGER);
+      if (usageError) return NextResponse.json({ error: "Could not reserve discount usage. Please retry." }, { status: 409 });
     }
 
     const shippingCost = subtotal - discountAmount >= 250 ? 0 : 18;
@@ -163,13 +184,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Failed to save order items." }, { status: 500 });
     }
 
-    for (const item of normalizedItems) {
-      const product = productMap.get(item.product_id);
+    for (const [productId, requestedQuantity] of requestedByProduct) {
+      const product = productMap.get(productId);
       if (product) {
-        await admin
+        const { error: stockError } = await admin
           .from("products")
-          .update({ stock_quantity: Math.max(0, product.stock_quantity - item.quantity) })
-          .eq("id", product.id);
+          .update({ stock_quantity: product.stock_quantity - requestedQuantity })
+          .eq("id", productId)
+          .gte("stock_quantity", requestedQuantity);
+        if (stockError) {
+          return NextResponse.json({ error: "Inventory changed while your order was being placed. Please retry." }, { status: 409 });
+        }
       }
     }
 
