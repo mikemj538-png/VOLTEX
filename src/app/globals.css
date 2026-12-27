@@ -300,3 +300,47 @@ textarea {
     opacity: 0;
   }
 }
+
+
+/* VOLTEX flagship control, auth and workspace system */
+button:not([class*="rounded-"]) { border-radius: 9999px; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border-radius: 12px;
+  border-color: rgba(255,255,255,.14);
+  background-color: rgba(12,12,12,.88);
+  color: #f4f4f5;
+}
+input::placeholder, textarea::placeholder { color: #71717a; }
+.mono-data, .font-mono, .tabular-nums { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.voltex-control { position: relative; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.voltex-control-primary:hover, .voltex-control-primary:focus-visible { transform: scale(1.03); }
+.voltex-control-primary:active { transform: scale(.98); }
+.voltex-control-primary .voltex-control-shine { transform: translateX(-180%) skewX(-22deg); }
+.voltex-control-primary:hover .voltex-control-shine, .voltex-control-primary:focus-visible .voltex-control-shine { opacity: .85; animation: voltex-liquid-shine 850ms cubic-bezier(.2,.7,.2,1) forwards; }
+.voltex-control-secondary::before { content:""; position:absolute; z-index:-1; inset:-1px; border-radius:inherit; background:linear-gradient(115deg,rgba(255,255,255,.06),rgba(255,255,255,.42),rgba(255,255,255,.06)); opacity:0; transition:opacity 250ms ease-out; }
+.voltex-control-secondary:hover::before, .voltex-control-secondary:focus-visible::before { opacity:1; }
+.voltex-control-tertiary { position:relative; }
+.voltex-control-tertiary::after { content:""; position:absolute; bottom:5px; left:0; right:0; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform 250ms ease-out; }
+.voltex-control-tertiary:hover::after, .voltex-control-tertiary:focus-visible::after { transform:scaleX(1); }
+.auth-layout { display:grid; min-height:calc(100vh - 150px); grid-template-columns:minmax(0,1fr); background:#090909; }
+.auth-editorial { position:relative; min-height:760px; align-items:flex-end; overflow:hidden; padding:clamp(36px,7vw,100px); background-image:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.18) 72%),linear-gradient(90deg,rgba(0,0,0,.32),transparent),url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=90"); background-position:center; background-size:cover; }
+.auth-editorial::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.5) 100%); box-shadow:inset 0 0 180px rgba(0,0,0,.5); }
+.auth-editorial-copy { position:relative; z-index:1; max-width:600px; }
+.auth-editorial-copy h1 { margin-top:28px; font-size:clamp(64px,7vw,112px); font-weight:800; line-height:.82; letter-spacing:-.075em; text-transform:uppercase; color:#fff; }
+.auth-editorial-copy h1 span { color:#858585; }
+.auth-editorial-copy > p:last-of-type { margin-top:28px; max-width:340px; color:#c4c4c4; font-size:13px; line-height:1.8; }
+.auth-editorial-index { display:block; margin-top:72px; color:#a1a1aa; font:10px var(--font-mono),monospace; letter-spacing:.2em; }
+.auth-input { display:block; width:100%; min-height:52px; border:1px solid rgba(255,255,255,.15); border-radius:12px; background:#0d0d0d; padding:0 15px; color:#f4f4f5; font-size:13px; outline:none; transition:border-color 200ms ease-out,background 200ms ease-out; }
+.auth-input:focus { border-color:rgba(255,255,255,.7); background:#111; outline:2px solid rgba(255,255,255,.14); outline-offset:2px; }
+.admin-shell { max-width:1600px; }
+.admin-shell .mono-data, .admin-shell .font-mono { font-family:var(--font-mono),ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+.admin-shell button { border-radius:9999px; }
+.admin-shell table { border-collapse:separate; border-spacing:0; }
+.admin-shell table th { font-size:9px; font-weight:600; letter-spacing:.16em; }
+.admin-shell table td { padding-block:15px; }
+@media (min-width:1024px) { .auth-layout { grid-template-columns:minmax(0,1.08fr) minmax(440px,.92fr); } }
+@keyframes voltex-pop { 0% { transform:scale(.7); opacity:.5; } 65% { transform:scale(1.14); } 100% { transform:scale(1); opacity:1; } }
+@media (prefers-reduced-motion:reduce) {
+  .voltex-control-primary:hover,.voltex-control-primary:active { transform:none; }
+  .voltex-control-primary:hover .voltex-control-shine,.voltex-control-primary:focus-visible .voltex-control-shine { animation:none; opacity:0; }
+}
