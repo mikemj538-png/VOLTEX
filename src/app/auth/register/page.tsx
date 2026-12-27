@@ -33,9 +33,12 @@ export default function RegisterPage() {
     if (password.length < 8) { setError("Use at least 8 characters for your password."); return; }
     setLoading(true);
     const supabase = createClient();
+    const requestedNext = new URLSearchParams(window.location.search).get("next");
+    const nextPath = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/account";
+    const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`;
     const { error: signUpError } = await supabase.auth.signUp({
       email: email.trim(), password,
-      options: { data: { full_name: fullName.trim() }, emailRedirectTo: `${window.location.origin}/auth/callback` },
+      options: { data: { full_name: fullName.trim() }, emailRedirectTo: redirectTo },
     });
     if (signUpError) { setError(signUpError.message); setLoading(false); return; }
     setSuccess(true); setCooldown(30); setLoading(false);
